@@ -1,16 +1,158 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel de estudos — Concurso TI 2027</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#202b3c;font:15px system-ui,sans-serif}header{background:#172b43;color:#fff;padding:26px 24px}header h1{margin:6px 0;font-size:25px}header small{color:#b9cce2}main{max-width:1100px;margin:auto;padding:20px}.panel{background:white;border:1px solid #e1e7ef;border-radius:14px;padding:18px;margin-bottom:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.num{font-size:27px;font-weight:750;color:#145c59}.track{height:9px;background:#e5ecec;border-radius:8px;overflow:hidden}.fill{height:100%;background:#219784}h2{font-size:18px;margin:0 0 12px}h3{font-size:16px;margin:0}small,.note{color:#64748b}.note{font-size:13px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid #edf0f4}button,input,select,textarea{font:inherit}button{cursor:pointer;background:white;border:1px solid #d9e2ec;border-radius:8px;padding:9px 12px;color:#243b53}button.primary{background:#176d65;color:white;border-color:#176d65}button:hover{filter:brightness(.96)}.toolbar,.actions,.head{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.head{justify-content:space-between}.toolbar{margin-bottom:15px}.toolbar input{flex:1;min-width:130px}.field,.toolbar input,.toolbar select{border:1px solid #d9e2ec;border-radius:8px;padding:10px;background:white;color:inherit}.field{display:block;width:100%;margin:6px 0 14px}textarea.field{min-height:110px;resize:vertical}label{font-weight:600}.item{display:flex;align-items:center;gap:10px;border-bottom:1px solid #edf0f4;padding:8px 0}.item:last-child{border:0}.item input{width:19px;height:19px;accent-color:#176d65}.topic{flex:1;border:0;text-align:left;padding:7px 0}.done .topic{text-decoration:line-through;color:#65758a}.entry,.editor{border:1px solid #e1e7ef;border-radius:10px;padding:14px;margin:10px 0}.editor{background:#f8fafc}.entry p{white-space:pre-wrap;overflow-wrap:anywhere}.chip{display:inline-block;background:#e6f3f0;padding:6px 10px;border-radius:8px;margin:8px 5px 0 0}.danger{color:#a12828}.status{color:#176d65;min-height:20px}.empty{background:#f8fafc;text-align:center;padding:16px;border-radius:8px;color:#64748b}a{color:#176d65}[hidden]{display:none!important}@media(max-width:600px){main{padding:12px}.stats{gap:7px}.stats .panel{padding:10px}.num{font-size:20px}table{font-size:12px}}</style></head><body><header><small>CONCURSO PÚBLICO · GUARULHOS 2027</small><h1>Meu painel de estudos</h1><small>Analista de TI — Sistemas · Edital 11/2026-SGE01 · Prova prevista: 07/03/2027</small></header><main><section id="dashboard"><div class="stats"><div class="panel"><small>Progresso de estudos</small><div class="num" id="percent">0%</div><div class="track"><div class="fill" id="overall"></div></div></div><div class="panel"><small>Assuntos concluídos</small><div class="num" id="count">0/34</div></div><div class="panel"><small>Pontos da prova</small><div class="num">100</div><small>40 questões · 3 horas</small></div></div><div class="panel"><h2>Estratégia de preparação</h2><table><thead><tr><th>Disciplina</th><th>Questões</th><th>Peso</th><th>Pontos</th></tr></thead><tbody><tr><td>Conhecimentos específicos</td><td>20</td><td>3</td><td>60</td></tr><tr><td>Matemática e raciocínio lógico</td><td>8</td><td>2</td><td>16</td></tr><tr><td>Inglês instrumental</td><td>7</td><td>2</td><td>14</td></tr><tr><td>Língua portuguesa</td><td>5</td><td>2</td><td>10</td></tr></tbody></table><p class="note">Priorize os conhecimentos específicos. A checklist é um guia e não substitui o Anexo II integral.</p></div><div class="toolbar"><input id="search" placeholder="Buscar assunto..." aria-label="Buscar assunto"><select id="filter" aria-label="Filtrar status"><option value="all">Todos</option><option value="pending">Pendentes</option><option value="done">Concluídos</option></select></div><div id="groups"></div></section><section id="detail" hidden><button id="back">← Voltar à checklist</button><div class="panel" style="margin-top:15px"><small id="category"></small><h1 id="topicTitle"></h1><label><input type="checkbox" id="topicDone"> Marcar como concluído</label></div><div id="fields"></div><p id="saved" class="status" role="status"></p></section><div class="panel"><div class="actions"><button id="export">Exportar progresso (JSON)</button><button id="restore">Importar progresso</button><input type="file" id="import" accept=".json,application/json" hidden><a href="https://www.ibamsp-concursos.org.br/" target="_blank" rel="noopener">Site do IBAM ↗</a></div><p class="note" id="storageNote"></p></div></main><script>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel de estudos — Concurso TI 2027</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#202b3c;font:15px system-ui,sans-serif}header{background:#172b43;color:#fff;padding:26px 24px}header h1{margin:6px 0;font-size:25px}header small{color:#b9cce2}main{max-width:1100px;margin:auto;padding:20px}.panel{background:white;border:1px solid #e1e7ef;border-radius:14px;padding:18px;margin-bottom:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.num{font-size:27px;font-weight:750;color:#145c59}.track{height:9px;background:#e5ecec;border-radius:8px;overflow:hidden}.fill{height:100%;background:#219784}h2{font-size:18px;margin:0 0 12px}h3{font-size:16px;margin:0}small,.note{color:#64748b}.note{font-size:13px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid #edf0f4}button,input,select,textarea{font:inherit}button{cursor:pointer;background:white;border:1px solid #d9e2ec;border-radius:8px;padding:9px 12px;color:#243b53}button.primary{background:#176d65;color:white;border-color:#176d65}button:hover{filter:brightness(.96)}.toolbar,.actions,.head{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.head{justify-content:space-between}.toolbar{margin-bottom:15px}.toolbar input{flex:1;min-width:130px}.field,.toolbar input,.toolbar select{border:1px solid #d9e2ec;border-radius:8px;padding:10px;background:white;color:inherit}.field{display:block;width:100%;margin:6px 0 14px}textarea.field{min-height:110px;resize:vertical}label{font-weight:600}.item{display:flex;align-items:center;gap:10px;border-bottom:1px solid #edf0f4;padding:8px 0}.item:last-child{border:0}.item input{width:19px;height:19px;accent-color:#176d65}.topic{flex:1;border:0;text-align:left;padding:7px 0}.done .topic{text-decoration:line-through;color:#65758a}.entry,.editor{border:1px solid #e1e7ef;border-radius:10px;padding:14px;margin:10px 0}.editor{background:#f8fafc}.entry p{white-space:pre-wrap;overflow-wrap:anywhere}.chip{display:inline-block;background:#e6f3f0;padding:6px 10px;border-radius:8px;margin:8px 5px 0 0}.danger{color:#a12828}.status{color:#176d65;min-height:20px}.empty{background:#f8fafc;text-align:center;padding:16px;border-radius:8px;color:#64748b}a{color:#176d65}[hidden]{display:none!important}@media(max-width:600px){main{padding:12px}.stats{gap:7px}.stats .panel{padding:10px}.num{font-size:20px}table{font-size:12px}}</style></head><body><header><small>CONCURSO PÚBLICO · GUARULHOS 2027</small><h1>Meu painel de estudos</h1><small>Analista de TI — Sistemas · Edital 11/2026-SGE01 · Prova prevista: 07/03/2027</small></header><main><section id="dashboard"><div class="stats"><div class="panel"><small>Progresso de estudos</small><div class="num" id="percent">0%</div><div class="track"><div class="fill" id="overall"></div></div></div><div class="panel"><small>Assuntos concluídos</small><div class="num" id="count">0/34</div></div><div class="panel"><small>Pontos da prova</small><div class="num">100</div><small>40 questões · 3 horas</small></div></div><div class="panel"><h2>Estratégia de preparação</h2><table><thead><tr><th>Disciplina</th><th>Questões</th><th>Peso</th><th>Pontos</th></tr></thead><tbody><tr><td>Conhecimentos específicos</td><td>20</td><td>3</td><td>60</td></tr><tr><td>Matemática e raciocínio lógico</td><td>8</td><td>2</td><td>16</td></tr><tr><td>Inglês instrumental</td><td>7</td><td>2</td><td>14</td></tr><tr><td>Língua portuguesa</td><td>5</td><td>2</td><td>10</td></tr></tbody></table><p class="note">Priorize os conhecimentos específicos. A checklist é um guia e não substitui o Anexo II integral.</p></div><div class="toolbar"><input id="search" placeholder="Buscar assunto..." aria-label="Buscar assunto"><select id="filter" aria-label="Filtrar status"><option value="all">Todos</option><option value="pending">Pendentes</option><option value="done">Concluídos</option></select></div><div id="groups"></div></section><section id="detail" hidden><button id="back">← Voltar à checklist</button><div class="panel" style="margin-top:15px"><small id="category"></small><h1 id="topicTitle"></h1><label><input type="checkbox" id="topicDone"> Marcar como concluído</label></div><div id="fields"></div><p id="saved" class="status" role="status"></p></section><div class="panel"><div class="actions"><button id="export">Exportar progresso (JSON)</button><button id="restore">Importar progresso</button><input type="file" id="import" accept=".json,application/json" hidden><a href="https://www.ibamsp-concursos.org.br/" target="_blank" rel="noopener">Site do IBAM ↗</a></div><button type="button" id="migrate" hidden>Enviar progresso deste navegador</button><p class="note" id="storageNote" role="status">Carregando progresso…</p></div></main><script>
 'use strict';
 const data=[['Programação e desenvolvimento',['Lógica de programação e algoritmos','Programação orientada a objetos','Estruturas de dados e exceções','Java, Java SE e Jakarta EE','PHP e JavaScript','HTML e CSS','APIs REST, JSON e XML','Apache HTTP Server e Tomcat']],['Engenharia de software',['Arquitetura em camadas','Microsserviços e cliente-servidor','Requisitos funcionais e não funcionais','UML e ciclo de vida de software','Usabilidade e acessibilidade']],['Banco de dados',['SQL e operações CRUD','Modelagem de dados','Normalização','Integridade referencial','Transações e ORM']],['Qualidade e segurança',['Testes unitários e de integração','Testes de sistema e aceitação','Git e CI/CD','Autenticação e autorização','Vulnerabilidades web','LGPD']],['Infraestrutura e gestão',['Windows e Linux','Redes, HTTP e HTTPS','Computação em nuvem e virtualização','Scrum e Kanban','Análise de pontos de função (IFPUG)','Gestão de projetos e homologação']],['Conhecimentos gerais',['Português e interpretação de textos','Matemática e porcentagem','Raciocínio lógico e proposições','Inglês técnico para TI']],['Próximas etapas',['Confirmar inscrição e pagamento','Verificar registro no CRA','Consultar convocação em 26/02/2027','Realizar simulado de 40 questões em 3 horas']]];
 const key='guarulhos-ti-2027-checklist-v1', $=id=>document.getElementById(id), fields=['Assuntos para estudar','Anotações e resumos','Exercícios e exemplos práticos','Dúvidas e pontos de atenção','Materiais de referência','Revisões'];let state={},selected=null;const norm=s=>s.trim().toLocaleLowerCase('pt-BR');
 function clean(raw){const result={};if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Dados inválidos');data.forEach(([group,items],i)=>items.forEach((topic,j)=>{let id=i+'-'+j,v=raw[id];if(!v||typeof v!=='object')return;let courses=Array.isArray(v.courses)?v.courses.filter(x=>typeof x==='string'&&x.trim()):[], entries=Array.isArray(v.entries)?v.entries.filter(x=>x&&typeof x.course==='string'&&typeof x.subject==='string'&&typeof x.notes==='string').map(x=>({course:x.course,subject:x.subject,notes:x.notes,...(typeof x.previousCourse==='string'?{previousCourse:x.previousCourse}:{})})):[];if(!Array.isArray(v.entries)){let old=fields.map((f,k)=>typeof v.notes?.[k]==='string'&&v.notes[k].trim()?f+':\n'+v.notes[k]:'').filter(Boolean);if(old.length)entries.push({course:'Anotações anteriores',subject:'Anotações anteriores',notes:old.join('\n\n')})}if(!v.courseMigration){entries.forEach(e=>{if(items.some(t=>norm(t)===norm(e.course))){e.previousCourse=e.course;e.course='Curso não informado'}})}entries.forEach(e=>{if(e.course&&!['Curso não informado','Anotações anteriores'].includes(e.course)&&!courses.some(c=>norm(c)===norm(e.course)))courses.push(e.course)});result[id]={done:v.done===true,courses:[...new Set(courses)],entries,courseMigration:true}}));return result}
-try{state=clean(JSON.parse(localStorage.getItem(key)||'{}'))}catch(e){state={}}
+const firebaseConfig = {
+  apiKey: 'AIzaSyDxVAjO2lvWUdXz5UBEiXTcpXoPHBNwGL4',
+  projectId: 'concurso-ti-2027',
+  appId: '1:781238208657:web:38a4c783ddeb9891d5d730'
+};
+const sdkBase = 'https://www.gstatic.com/firebasejs/13.5.1';
+const topicIds = data.flatMap(([, topics], i) => topics.map((_, j) => i + '-' + j));
+let legacyState = {};
+let cloud = null;
+let writes = Promise.resolve();
+let pendingWrites = 0;
+const failedWrites = new Set();
+
+try {
+  legacyState = clean(JSON.parse(localStorage.getItem(key) || '{}'));
+  state = structuredClone(legacyState);
+} catch {
+  // The panel can still load the shared progress when browser storage is unavailable.
+}
+
+function storageNote(message) {
+  $('storageNote').textContent = message;
+}
+
+function setBusy(busy) {
+  $('dashboard').inert = $('detail').inert = busy;
+  $('restore').disabled = $('migrate').disabled = busy;
+}
+
+async function initializeProgress() {
+  setBusy(true);
+  try {
+    const [appSdk, sdk] = await Promise.all([
+      import(sdkBase + '/firebase-app.js'),
+      import(sdkBase + '/firebase-firestore.js')
+    ]);
+    const db = sdk.getFirestore(appSdk.initializeApp(firebaseConfig));
+    const topics = sdk.collection(db, 'progresso-concurso-ti');
+    const snapshot = await sdk.getDocsFromServer(topics);
+    state = clean(Object.fromEntries(snapshot.docs.map(item => [item.id, item.data()])));
+    cloud = {sdk, db, topics};
+    $('migrate').hidden = !Object.values(legacyState).some(record =>
+      record.done || record.courses.length || record.entries.length
+    );
+    storageNote('Progresso compartilhado na nuvem. Qualquer visitante pode ler e editar.');
+  } catch {
+    storageNote('Nuvem indisponível. O progresso está salvo apenas neste navegador. Recarregue a página para tentar conectar.');
+  } finally {
+    setBusy(false);
+    render();
+  }
+}
+
+function updateCloud(ids, commit) {
+  pendingWrites++;
+  storageNote('Salvando na nuvem…');
+  const result = writes.then(async () => {
+    try {
+      await commit();
+      ids.forEach(id => failedWrites.delete(id));
+      return true;
+    } catch {
+      ids.forEach(id => failedWrites.add(id));
+      return false;
+    } finally {
+      if (--pendingWrites === 0) {
+        storageNote(failedWrites.size
+          ? 'Algumas alterações ainda não foram salvas na nuvem. Exporte um backup antes de fechar.'
+          : 'Progresso salvo na nuvem.');
+      }
+    }
+  });
+  writes = result;
+  return result;
+}
+
+async function migrateLocalProgress() {
+  if (!cloud || !confirm('Enviar o progresso deste navegador para o painel compartilhado? Qualquer visitante poderá lê-lo.')) return;
+  const {sdk, db, topics} = cloud;
+  const records = Object.entries(legacyState).filter(([, record]) =>
+    record.done || record.courses.length || record.entries.length
+  );
+  setBusy(true);
+  try {
+    await writes;
+    const imported = await sdk.runTransaction(db, async transaction => {
+      const refs = records.map(([id]) => sdk.doc(topics, id));
+      const snapshots = await Promise.all(refs.map(ref => transaction.get(ref)));
+      const missing = records.filter((_, index) => !snapshots[index].exists());
+      missing.forEach(([id, record]) => transaction.set(sdk.doc(topics, id), record));
+      return missing;
+    });
+    const snapshot = await sdk.getDocsFromServer(topics);
+    const latest = clean(Object.fromEntries(snapshot.docs.map(item => [item.id, item.data()])));
+    for (const id of topicIds) {
+      if (!failedWrites.has(id)) {
+        if (latest[id]) state[id] = latest[id];
+        else delete state[id];
+      }
+    }
+    $('migrate').hidden = true;
+    if (selected) openTopic(...selected);
+    else render();
+    storageNote(imported.length + ' assunto(s) importado(s). O progresso existente na nuvem foi preservado.');
+  } catch {
+    storageNote('Não foi possível concluir a migração. Os dados do navegador continuam disponíveis.');
+  } finally {
+    setBusy(false);
+  }
+}
 function rec(i,j){let id=i+'-'+j;return state[id]||(state[id]={done:false,courses:[],entries:[],courseMigration:true})}
-function save(){try{localStorage.setItem(key,JSON.stringify(state));$('storageNote').textContent='Salvamento automático neste navegador. Exporte um backup para transferir seus dados a outro dispositivo.';return true}catch(e){$('storageNote').textContent='Armazenamento indisponível: exporte um backup antes de fechar a página.';return false}}
+function save(i, j) {
+  if (!cloud) {
+    try {
+      localStorage.setItem(key, JSON.stringify(state));
+      storageNote('Progresso salvo neste navegador. Recarregue para tentar conectar à nuvem.');
+      return true;
+    } catch {
+      storageNote('Armazenamento indisponível. Exporte um backup antes de fechar.');
+      return false;
+    }
+  }
+  const {sdk, topics} = cloud;
+  const id = i + '-' + j;
+  const record = structuredClone(rec(i, j));
+  updateCloud([id], () => sdk.setDoc(sdk.doc(topics, id), record));
+  return true;
+}
 function el(tag,txt,cls){let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}function button(txt,fn,cls){let n=el('button',txt,cls);n.type='button';n.onclick=fn;return n}function status(msg){$('saved').textContent=msg}function register(r,name){name=name.trim();if(!name)return '';let c=r.courses.find(x=>norm(x)===norm(name));if(c)return c;r.courses.push(name);return name}
-function render(){let total=0,n=0;data.forEach(([g,items],i)=>{if(g==='Próximas etapas')return;items.forEach((_,j)=>{total++;if(rec(i,j).done)n++})});let pct=Math.round(n/total*100);$('percent').textContent=pct+'%';$('count').textContent=n+'/'+total;$('overall').style.width=pct+'%';let q=norm($('search').value),f=$('filter').value,root=$('groups');root.replaceChildren();data.forEach(([g,items],i)=>{let box=el('section',undefined,'panel'),head=el('div',undefined,'head'),complete=items.filter((_,j)=>rec(i,j).done).length;head.append(el('h3',g),el('small',complete+'/'+items.length));box.append(head);let track=el('div',undefined,'track'),fill=el('div',undefined,'fill');fill.style.width=100*complete/items.length+'%';track.append(fill);box.append(track);let shown=0;items.forEach((name,j)=>{let r=rec(i,j);if(!norm(name).includes(q)&&!norm(g).includes(q))return;if(f==='done'&&!r.done||f==='pending'&&r.done)return;shown++;let row=el('div',undefined,'item'+(r.done?' done':'')),ck=el('input');ck.type='checkbox';ck.checked=r.done;ck.setAttribute('aria-label','Concluir '+name);ck.onchange=()=>{r.done=ck.checked;save();render()};row.append(ck,button(name,()=>openTopic(i,j),'topic'),el('small',r.entries.length?r.entries.length+' registro(s)':''),el('span','›'));box.append(row)});if(shown)root.append(box)});if(!root.children.length)root.append(el('p','Nenhum assunto encontrado.'))}
-function openTopic(i,j){selected=[i,j];$('dashboard').hidden=true;$('detail').hidden=false;$('category').textContent=data[i][0];$('topicTitle').textContent=data[i][1][j];$('topicDone').checked=rec(i,j).done;$('topicDone').onchange=()=>{rec(i,j).done=$('topicDone').checked;save()};status('');renderEntries(i,j);window.scrollTo(0,0)}
-function renderEntries(i,j){let r=rec(i,j),root=$('fields');root.replaceChildren();let panel=el('div',undefined,'panel'),head=el('div',undefined,'head'),slot=el('div'),list=el('div');head.append(el('h2','Registros de estudo'),button('+ Adicionar estudo',()=>editor(null),'primary'));panel.append(head,el('small',r.entries.length+' registro(s)'));let cp=el('div',undefined,'editor'),ci=el('input',undefined,'field');ci.placeholder='Ex.: Lógica de programação — Curso em Vídeo';ci.setAttribute('aria-label','Nome do curso');function addCourse(){if(!ci.value.trim()){status('Digite o nome do curso.');ci.focus();return}register(r,ci.value);let ok=save();renderEntries(i,j);status(ok?'Curso cadastrado.':'Curso cadastrado em memória; exporte um backup.')}ci.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addCourse()}};cp.append(el('h3','Cursos deste tópico'),el('p','Cadastre seus cursos. Eles aparecem somente neste tópico.','note'),ci,button('+ Cadastrar curso',addCourse,'primary'));r.courses.forEach(c=>cp.append(el('span',c,'chip')));if(!r.courses.length)cp.append(el('p','Nenhum curso cadastrado.','note'));panel.append(cp,slot,list);root.append(panel);
-function editor(index){slot.replaceChildren();let old=index===null?null:r.entries[index],box=el('div',undefined,'editor');box.append(el('h3',old?'Editar registro':'Novo registro'));let course=el('select',undefined,'field'),newName=el('input',undefined,'field'),subject=el('input',undefined,'field'),notes=el('textarea',undefined,'field');course.id='course';newName.id='newName';subject.id='subject';notes.id='notes';const NEW='__new_course__';function option(text,value){let o=el('option',text);o.value=value;course.append(o)}option('Selecione um curso','');r.courses.forEach(c=>option(c,c));if(old&&!r.courses.includes(old.course))option(old.course,old.course);option('+ Cadastrar novo curso',NEW);course.value=old?.course||(r.courses.length===1?r.courses[0]:r.courses.length?'':NEW);newName.placeholder='Digite o nome do curso';subject.placeholder='Ex.: Estruturas condicionais';subject.value=old?.subject||'';notes.placeholder='Anotações, exemplos, links e dúvidas...';notes.value=old?.notes||'';function label(name,field){let l=el('label',name);l.htmlFor=field.id;box.append(l,field);return l}label('Curso',course);let nl=label('Nome do novo curso',newName);label('Assunto',subject);label('Anotações',notes);function toggle(){nl.hidden=newName.hidden=course.value!==NEW}course.onchange=toggle;toggle();let actions=el('div',undefined,'actions');actions.append(button('Salvar registro',()=>{if(!course.value){status('Selecione um curso.');course.focus();return}if(course.value===NEW&&!newName.value.trim()){status('Informe o nome do curso.');newName.focus();return}if(!subject.value.trim()){status('Informe o assunto.');subject.focus();return}let entry={course:course.value===NEW?register(r,newName.value):course.value,subject:subject.value.trim(),notes:notes.value};if(index===null)r.entries.push(entry);else r.entries[index]=entry;let ok=save();renderEntries(i,j);status(ok?'Registro salvo automaticamente.':'Registro em memória; exporte um backup.')},'primary'),button('Cancelar',()=>slot.replaceChildren()));box.append(actions);slot.append(box);(course.value===NEW?newName:subject).focus()}
-if(!r.entries.length)list.append(el('p','Nenhum registro ainda. Adicione seu primeiro estudo.','empty'));let grouped=new Map();r.entries.forEach((entry,index)=>{if(!grouped.has(entry.course))grouped.set(entry.course,[]);grouped.get(entry.course).push({entry,index})});for(let [course,items] of grouped){let title=el('h3',course+' · '+items.length+' assunto(s)');title.style.marginTop='20px';list.append(title);for(let {entry,index} of items){let card=el('article',undefined,'entry'),actions=el('div',undefined,'actions');card.append(el('h3',entry.subject));if(entry.previousCourse)card.append(el('small','Categoria anterior: '+entry.previousCourse));card.append(el('p',entry.notes||'Sem anotações.'));actions.append(button('Editar',()=>editor(index)),button('Excluir',()=>{if(confirm('Excluir este registro?')){r.entries.splice(index,1);save();renderEntries(i,j)}},'danger'));card.append(actions);list.append(card)}}}
-$('back').onclick=()=>{selected=null;$('detail').hidden=true;$('dashboard').hidden=false;render()};$('search').oninput=render;$('filter').onchange=render;$('export').onclick=()=>{let blob=new Blob([JSON.stringify({version:1,state},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='progresso-concurso-ti.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('restore').onclick=()=>$('import').click();$('import').onchange=async()=>{try{let file=$('import').files[0];if(!file)return;let parsed=JSON.parse(await file.text());if(parsed.version!==1)throw Error('Versão inválida');let next=clean(parsed.state);if(!confirm('Substituir o progresso atual pelo backup?'))return;state=next;save();if(selected)openTopic(...selected);else render()}catch(e){alert('Arquivo de backup inválido.')}finally{$('import').value=''}};render();save();
+function render(){let total=0,n=0;data.forEach(([g,items],i)=>{if(g==='Próximas etapas')return;items.forEach((_,j)=>{total++;if(rec(i,j).done)n++})});let pct=Math.round(n/total*100);$('percent').textContent=pct+'%';$('count').textContent=n+'/'+total;$('overall').style.width=pct+'%';let q=norm($('search').value),f=$('filter').value,root=$('groups');root.replaceChildren();data.forEach(([g,items],i)=>{let box=el('section',undefined,'panel'),head=el('div',undefined,'head'),complete=items.filter((_,j)=>rec(i,j).done).length;head.append(el('h3',g),el('small',complete+'/'+items.length));box.append(head);let track=el('div',undefined,'track'),fill=el('div',undefined,'fill');fill.style.width=100*complete/items.length+'%';track.append(fill);box.append(track);let shown=0;items.forEach((name,j)=>{let r=rec(i,j);if(!norm(name).includes(q)&&!norm(g).includes(q))return;if(f==='done'&&!r.done||f==='pending'&&r.done)return;shown++;let row=el('div',undefined,'item'+(r.done?' done':'')),ck=el('input');ck.type='checkbox';ck.checked=r.done;ck.setAttribute('aria-label','Concluir '+name);ck.onchange=()=>{r.done=ck.checked;save(i,j);render()};row.append(ck,button(name,()=>openTopic(i,j),'topic'),el('small',r.entries.length?r.entries.length+' registro(s)':''),el('span','›'));box.append(row)});if(shown)root.append(box)});if(!root.children.length)root.append(el('p','Nenhum assunto encontrado.'))}
+function openTopic(i,j){selected=[i,j];$('dashboard').hidden=true;$('detail').hidden=false;$('category').textContent=data[i][0];$('topicTitle').textContent=data[i][1][j];$('topicDone').checked=rec(i,j).done;$('topicDone').onchange=()=>{rec(i,j).done=$('topicDone').checked;save(i,j)};status('');renderEntries(i,j);window.scrollTo(0,0)}
+function renderEntries(i,j){let r=rec(i,j),root=$('fields');root.replaceChildren();let panel=el('div',undefined,'panel'),head=el('div',undefined,'head'),slot=el('div'),list=el('div');head.append(el('h2','Registros de estudo'),button('+ Adicionar estudo',()=>editor(null),'primary'));panel.append(head,el('small',r.entries.length+' registro(s)'));let cp=el('div',undefined,'editor'),ci=el('input',undefined,'field');ci.placeholder='Ex.: Lógica de programação — Curso em Vídeo';ci.setAttribute('aria-label','Nome do curso');function addCourse(){if(!ci.value.trim()){status('Digite o nome do curso.');ci.focus();return}register(r,ci.value);let ok=save(i,j);renderEntries(i,j);status(ok?'Curso cadastrado.':'Curso cadastrado em memória; exporte um backup.')}ci.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addCourse()}};cp.append(el('h3','Cursos deste tópico'),el('p','Cadastre seus cursos. Eles aparecem somente neste tópico.','note'),ci,button('+ Cadastrar curso',addCourse,'primary'));r.courses.forEach(c=>cp.append(el('span',c,'chip')));if(!r.courses.length)cp.append(el('p','Nenhum curso cadastrado.','note'));panel.append(cp,slot,list);root.append(panel);
+function editor(index){slot.replaceChildren();let old=index===null?null:r.entries[index],box=el('div',undefined,'editor');box.append(el('h3',old?'Editar registro':'Novo registro'));let course=el('select',undefined,'field'),newName=el('input',undefined,'field'),subject=el('input',undefined,'field'),notes=el('textarea',undefined,'field');course.id='course';newName.id='newName';subject.id='subject';notes.id='notes';const NEW='__new_course__';function option(text,value){let o=el('option',text);o.value=value;course.append(o)}option('Selecione um curso','');r.courses.forEach(c=>option(c,c));if(old&&!r.courses.includes(old.course))option(old.course,old.course);option('+ Cadastrar novo curso',NEW);course.value=old?.course||(r.courses.length===1?r.courses[0]:r.courses.length?'':NEW);newName.placeholder='Digite o nome do curso';subject.placeholder='Ex.: Estruturas condicionais';subject.value=old?.subject||'';notes.placeholder='Anotações, exemplos, links e dúvidas...';notes.value=old?.notes||'';function label(name,field){let l=el('label',name);l.htmlFor=field.id;box.append(l,field);return l}label('Curso',course);let nl=label('Nome do novo curso',newName);label('Assunto',subject);label('Anotações',notes);function toggle(){nl.hidden=newName.hidden=course.value!==NEW}course.onchange=toggle;toggle();let actions=el('div',undefined,'actions');actions.append(button('Salvar registro',()=>{if(!course.value){status('Selecione um curso.');course.focus();return}if(course.value===NEW&&!newName.value.trim()){status('Informe o nome do curso.');newName.focus();return}if(!subject.value.trim()){status('Informe o assunto.');subject.focus();return}let entry={course:course.value===NEW?register(r,newName.value):course.value,subject:subject.value.trim(),notes:notes.value};if(index===null)r.entries.push(entry);else r.entries[index]=entry;let ok=save(i,j);renderEntries(i,j);status(ok?'Registro atualizado.':'Registro em memória; exporte um backup.')},'primary'),button('Cancelar',()=>slot.replaceChildren()));box.append(actions);slot.append(box);(course.value===NEW?newName:subject).focus()}
+if(!r.entries.length)list.append(el('p','Nenhum registro ainda. Adicione seu primeiro estudo.','empty'));let grouped=new Map();r.entries.forEach((entry,index)=>{if(!grouped.has(entry.course))grouped.set(entry.course,[]);grouped.get(entry.course).push({entry,index})});for(let [course,items] of grouped){let title=el('h3',course+' · '+items.length+' assunto(s)');title.style.marginTop='20px';list.append(title);for(let {entry,index} of items){let card=el('article',undefined,'entry'),actions=el('div',undefined,'actions');card.append(el('h3',entry.subject));if(entry.previousCourse)card.append(el('small','Categoria anterior: '+entry.previousCourse));card.append(el('p',entry.notes||'Sem anotações.'));actions.append(button('Editar',()=>editor(index)),button('Excluir',()=>{if(confirm('Excluir este registro?')){r.entries.splice(index,1);save(i,j);renderEntries(i,j)}},'danger'));card.append(actions);list.append(card)}}}
+$('back').onclick=()=>{selected=null;$('detail').hidden=true;$('dashboard').hidden=false;render()};$('search').oninput=render;$('filter').onchange=render;$('export').onclick=()=>{let blob=new Blob([JSON.stringify({version:1,state},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='progresso-concurso-ti.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('restore').onclick=()=>$('import').click();$('import').onchange=async()=>{try{let file=$('import').files[0];if(!file)return;let parsed=JSON.parse(await file.text());if(parsed.version!==1)throw Error('Versão inválida');let next=clean(parsed.state);if(!confirm('Substituir o progresso atual pelo backup?'))return;state=next;
+if (cloud) {
+  const {sdk, db, topics} = cloud;
+  const batch = sdk.writeBatch(db);
+  data.forEach(([, items], i) => items.forEach((_, j) => {
+    batch.set(sdk.doc(topics, i + '-' + j), rec(i, j));
+  }));
+  updateCloud(topicIds, () => batch.commit());
+} else {
+  save();
+}
+if(selected)openTopic(...selected);else render()}catch(e){alert('Arquivo de backup inválido.')}finally{$('import').value=''}};$('migrate').onclick = migrateLocalProgress;
+window.addEventListener('beforeunload', event => {
+  if (!pendingWrites && !failedWrites.size) return;
+  event.preventDefault();
+  event.returnValue = '';
+});
+initializeProgress();
 </script></body></html>
