@@ -1,13 +1,52 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel de estudos — Concurso TI 2027</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#202b3c;font:15px system-ui,sans-serif}header{background:#172b43;color:#fff;padding:26px 24px}header h1{margin:6px 0;font-size:25px}header small{color:#b9cce2}main{max-width:1100px;margin:auto;padding:20px}.panel{background:white;border:1px solid #e1e7ef;border-radius:14px;padding:18px;margin-bottom:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.num{font-size:27px;font-weight:750;color:#145c59}.track{height:9px;background:#e5ecec;border-radius:8px;overflow:hidden}.fill{height:100%;background:#219784}h2{font-size:18px;margin:0 0 12px}h3{font-size:16px;margin:0}small,.note{color:#64748b}.note{font-size:13px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid #edf0f4}button,input,select,textarea{font:inherit}button{cursor:pointer;background:white;border:1px solid #d9e2ec;border-radius:8px;padding:9px 12px;color:#243b53}button.primary{background:#176d65;color:white;border-color:#176d65}button:hover{filter:brightness(.96)}.toolbar,.actions,.head{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.head{justify-content:space-between}.toolbar{margin-bottom:15px}.toolbar input{flex:1;min-width:130px}.field,.toolbar input,.toolbar select{border:1px solid #d9e2ec;border-radius:8px;padding:10px;background:white;color:inherit}.field{display:block;width:100%;margin:6px 0 14px}textarea.field{min-height:110px;resize:vertical}label{font-weight:600}.item{display:flex;align-items:center;gap:10px;border-bottom:1px solid #edf0f4;padding:8px 0}.item:last-child{border:0}.item input{width:19px;height:19px;accent-color:#176d65}.topic{flex:1;border:0;text-align:left;padding:7px 0}.done .topic{text-decoration:line-through;color:#65758a}.entry,.editor{border:1px solid #e1e7ef;border-radius:10px;padding:14px;margin:10px 0}.editor{background:#f8fafc}.entry p{white-space:pre-wrap;overflow-wrap:anywhere}.chip{display:inline-block;background:#e6f3f0;padding:6px 10px;border-radius:8px;margin:8px 5px 0 0}.danger{color:#a12828}.status{color:#176d65;min-height:20px}.empty{background:#f8fafc;text-align:center;padding:16px;border-radius:8px;color:#64748b}a{color:#176d65}[hidden]{display:none!important}@media(max-width:600px){main{padding:12px}.stats{gap:7px}.stats .panel{padding:10px}.num{font-size:20px}table{font-size:12px}}</style></head><body><header><small>CONCURSO PÚBLICO · GUARULHOS 2027</small><h1>Meu painel de estudos</h1><small>Analista de TI — Sistemas · Edital 11/2026-SGE01 · Prova prevista: 07/03/2027</small></header><main><section id="dashboard"><div class="stats"><div class="panel"><small>Progresso de estudos</small><div class="num" id="percent">0%</div><div class="track"><div class="fill" id="overall"></div></div></div><div class="panel"><small>Assuntos concluídos</small><div class="num" id="count">0/34</div></div><div class="panel"><small>Pontos da prova</small><div class="num">100</div><small>40 questões · 3 horas</small></div></div><div class="panel"><h2>Estratégia de preparação</h2><table><thead><tr><th>Disciplina</th><th>Questões</th><th>Peso</th><th>Pontos</th></tr></thead><tbody><tr><td>Conhecimentos específicos</td><td>20</td><td>3</td><td>60</td></tr><tr><td>Matemática e raciocínio lógico</td><td>8</td><td>2</td><td>16</td></tr><tr><td>Inglês instrumental</td><td>7</td><td>2</td><td>14</td></tr><tr><td>Língua portuguesa</td><td>5</td><td>2</td><td>10</td></tr></tbody></table><p class="note">Priorize os conhecimentos específicos. A checklist é um guia e não substitui o Anexo II integral.</p></div><div class="toolbar"><input id="search" placeholder="Buscar assunto..." aria-label="Buscar assunto"><select id="filter" aria-label="Filtrar status"><option value="all">Todos</option><option value="pending">Pendentes</option><option value="done">Concluídos</option></select></div><div id="groups"></div></section><section id="detail" hidden><button id="back">← Voltar à checklist</button><div class="panel" style="margin-top:15px"><small id="category"></small><h1 id="topicTitle"></h1><label><input type="checkbox" id="topicDone"> Marcar como concluído</label></div><div id="fields"></div><p id="saved" class="status" role="status"></p></section><div class="panel"><div class="actions"><button id="export">Exportar progresso (JSON)</button><button id="restore">Importar progresso</button><input type="file" id="import" accept=".json,application/json" hidden><a href="https://www.ibamsp-concursos.org.br/" target="_blank" rel="noopener">Site do IBAM ↗</a></div><button type="button" id="migrate" hidden>Enviar progresso deste navegador</button><p class="note" id="storageNote" role="status">Carregando progresso…</p></div></main><script>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel de estudos — Concurso TI 2027</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#202b3c;font:15px system-ui,sans-serif}header{background:#172b43;color:#fff;padding:26px 24px}header h1{margin:6px 0;font-size:25px}header small{color:#b9cce2}main{max-width:1100px;margin:auto;padding:20px}.panel{background:white;border:1px solid #e1e7ef;border-radius:14px;padding:18px;margin-bottom:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.num{font-size:27px;font-weight:750;color:#145c59}.track{height:9px;background:#e5ecec;border-radius:8px;overflow:hidden}.fill{height:100%;background:#219784}h2{font-size:18px;margin:0 0 12px}h3{font-size:16px;margin:0}small,.note{color:#64748b}.note{font-size:13px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid #edf0f4}button,input,select,textarea{font:inherit}button{cursor:pointer;background:white;border:1px solid #d9e2ec;border-radius:8px;padding:9px 12px;color:#243b53}button.primary{background:#176d65;color:white;border-color:#176d65}button:hover{filter:brightness(.96)}.toolbar,.actions,.head{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.head{justify-content:space-between}.toolbar{margin-bottom:15px}.toolbar input{flex:1;min-width:130px}.field,.toolbar input,.toolbar select{border:1px solid #d9e2ec;border-radius:8px;padding:10px;background:white;color:inherit}.field{display:block;width:100%;margin:6px 0 14px}textarea.field{min-height:110px;resize:vertical}label{font-weight:600}.item{display:flex;align-items:center;gap:10px;border-bottom:1px solid #edf0f4;padding:8px 0}.item:last-child{border:0}.item input{width:19px;height:19px;accent-color:#176d65}.topic{flex:1;border:0;text-align:left;padding:7px 0}.done .topic{text-decoration:line-through;color:#65758a}.entry,.editor{border:1px solid #e1e7ef;border-radius:10px;padding:14px;margin:10px 0}.editor{background:#f8fafc}.entry p{white-space:pre-wrap;overflow-wrap:anywhere}.chip{display:inline-block;background:#e6f3f0;padding:6px 10px;border-radius:8px;margin:8px 5px 0 0}.danger{color:#a12828}.status{color:#176d65;min-height:20px}.empty{background:#f8fafc;text-align:center;padding:16px;border-radius:8px;color:#64748b}a{color:#176d65}[hidden]{display:none!important}@media(max-width:600px){main{padding:12px}.stats{gap:7px}.stats .panel{padding:10px}.num{font-size:20px}table{font-size:12px}}</style></head><body><header><small>CONCURSO PÚBLICO · GUARULHOS 2027</small><h1>Meu painel de estudos</h1><small>Analista de TI — Sistemas · Edital 11/2026-SGE01 · Prova prevista: 07/03/2027</small></header><main><section id="dashboard"><div class="stats"><div class="panel"><small>Progresso de estudos</small><div class="num" id="percent">0%</div><div class="track"><div class="fill" id="overall"></div></div></div><div class="panel"><small>Assuntos concluídos</small><div class="num" id="count">0/34</div></div><div class="panel"><small>Pontos da prova</small><div class="num">100</div><small>40 questões · 3 horas</small></div></div><div class="panel"><h2>Estratégia de preparação</h2><table><thead><tr><th>Disciplina</th><th>Questões</th><th>Peso</th><th>Pontos</th></tr></thead><tbody><tr><td>Conhecimentos específicos</td><td>20</td><td>3</td><td>60</td></tr><tr><td>Matemática e raciocínio lógico</td><td>8</td><td>2</td><td>16</td></tr><tr><td>Inglês instrumental</td><td>7</td><td>2</td><td>14</td></tr><tr><td>Língua portuguesa</td><td>5</td><td>2</td><td>10</td></tr></tbody></table><p class="note">Priorize os conhecimentos específicos. A checklist é um guia e não substitui o Anexo II integral.</p></div><div class="toolbar"><input id="search" placeholder="Buscar assunto..." aria-label="Buscar assunto"><select id="filter" aria-label="Filtrar status"><option value="all">Todos</option><option value="pending">Pendentes</option><option value="done">Concluídos</option></select></div><div id="groups"></div></section><section id="detail" hidden><button id="back">← Voltar à checklist</button><div class="panel" style="margin-top:15px"><small id="category"></small><h1 id="topicTitle"></h1><label><input type="checkbox" id="topicDone"> Marcar como concluído</label></div><div id="fields"></div><p id="saved" class="status" role="status"></p></section><div class="panel"><div class="actions"><button id="export">Exportar progresso (JSON)</button><button id="restore">Importar progresso</button><input type="file" id="import" accept=".json,application/json" hidden><a href="https://www.ibamsp-concursos.org.br/" target="_blank" rel="noopener">Site do IBAM ↗</a></div><button type="button" id="migrate" hidden>Enviar progresso deste navegador</button><p class="note" id="storageNote" role="status">Carregando progresso…</p>
+<details id="firebaseSettings">
+  <summary>Configurar Firebase</summary>
+  <form id="firebaseForm">
+    <p class="note">Cole o objeto <code>firebaseConfig</code> do app Web. A configuração fica neste navegador.</p>
+    <label for="firebaseInput">Configuração do Firebase</label>
+    <textarea id="firebaseInput" class="field" rows="5" spellcheck="false" autocomplete="off"
+      placeholder="Cole o objeto com apiKey, projectId e appId" required></textarea>
+    <div class="actions">
+      <button type="submit" class="primary">Salvar configuração</button>
+      <button type="button" id="clearFirebase" hidden>Remover configuração</button>
+    </div>
+    <p class="note" id="firebaseStatus" role="status"></p>
+  </form>
+</details></div></main><script>
 'use strict';
 const data=[['Programação e desenvolvimento',['Lógica de programação e algoritmos','Programação orientada a objetos','Estruturas de dados e exceções','Java, Java SE e Jakarta EE','PHP e JavaScript','HTML e CSS','APIs REST, JSON e XML','Apache HTTP Server e Tomcat']],['Engenharia de software',['Arquitetura em camadas','Microsserviços e cliente-servidor','Requisitos funcionais e não funcionais','UML e ciclo de vida de software','Usabilidade e acessibilidade']],['Banco de dados',['SQL e operações CRUD','Modelagem de dados','Normalização','Integridade referencial','Transações e ORM']],['Qualidade e segurança',['Testes unitários e de integração','Testes de sistema e aceitação','Git e CI/CD','Autenticação e autorização','Vulnerabilidades web','LGPD']],['Infraestrutura e gestão',['Windows e Linux','Redes, HTTP e HTTPS','Computação em nuvem e virtualização','Scrum e Kanban','Análise de pontos de função (IFPUG)','Gestão de projetos e homologação']],['Conhecimentos gerais',['Português e interpretação de textos','Matemática e porcentagem','Raciocínio lógico e proposições','Inglês técnico para TI']],['Próximas etapas',['Confirmar inscrição e pagamento','Verificar registro no CRA','Consultar convocação em 26/02/2027','Realizar simulado de 40 questões em 3 horas']]];
 const key='guarulhos-ti-2027-checklist-v1', $=id=>document.getElementById(id), fields=['Assuntos para estudar','Anotações e resumos','Exercícios e exemplos práticos','Dúvidas e pontos de atenção','Materiais de referência','Revisões'];let state={},selected=null;const norm=s=>s.trim().toLocaleLowerCase('pt-BR');
 function clean(raw){const result={};if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Dados inválidos');data.forEach(([group,items],i)=>items.forEach((topic,j)=>{let id=i+'-'+j,v=raw[id];if(!v||typeof v!=='object')return;let courses=Array.isArray(v.courses)?v.courses.filter(x=>typeof x==='string'&&x.trim()):[], entries=Array.isArray(v.entries)?v.entries.filter(x=>x&&typeof x.course==='string'&&typeof x.subject==='string'&&typeof x.notes==='string').map(x=>({course:x.course,subject:x.subject,notes:x.notes,...(typeof x.previousCourse==='string'?{previousCourse:x.previousCourse}:{})})):[];if(!Array.isArray(v.entries)){let old=fields.map((f,k)=>typeof v.notes?.[k]==='string'&&v.notes[k].trim()?f+':\n'+v.notes[k]:'').filter(Boolean);if(old.length)entries.push({course:'Anotações anteriores',subject:'Anotações anteriores',notes:old.join('\n\n')})}if(!v.courseMigration){entries.forEach(e=>{if(items.some(t=>norm(t)===norm(e.course))){e.previousCourse=e.course;e.course='Curso não informado'}})}entries.forEach(e=>{if(e.course&&!['Curso não informado','Anotações anteriores'].includes(e.course)&&!courses.some(c=>norm(c)===norm(e.course)))courses.push(e.course)});result[id]={done:v.done===true,courses:[...new Set(courses)],entries,courseMigration:true}}));return result}
-const firebaseConfig = {
-  apiKey: 'AIzaSyDxVAjO2lvWUdXz5UBEiXTcpXoPHBNwGL4',
-  projectId: 'concurso-ti-2027',
-  appId: '1:781238208657:web:38a4c783ddeb9891d5d730'
-};
+const firebaseConfigKey = 'concurso-ti-2027-firebase-config';
+
+function parseFirebaseConfig(input) {
+  let config;
+  try {
+    config = JSON.parse(input);
+  } catch {
+    const object = input.match(/(?:\bfirebaseConfig\s*=\s*)?(\{[^{}]*\})/s)?.[1];
+    if (object) {
+      const fields = [...object.matchAll(/(?:^|[,\n{])\s*(apiKey|projectId|appId)\s*:\s*(['"])([^'"\r\n]+)\2/g)];
+      config = Object.fromEntries(fields.map(([, key, , value]) => [key, value]));
+    }
+  }
+  const {apiKey, projectId, appId} = config || {};
+  if (typeof apiKey !== 'string' || !/^[\w-]+$/.test(apiKey) ||
+      typeof projectId !== 'string' || !/^[a-z0-9][a-z0-9-]+$/.test(projectId) ||
+      typeof appId !== 'string' || !/^1:\d+:web:[a-z0-9]+$/i.test(appId)) {
+    throw Error('Informe apiKey, projectId e appId do app Web.');
+  }
+  return {apiKey, projectId, appId};
+}
+
+function loadFirebaseConfig() {
+  try {
+    const stored = localStorage.getItem(firebaseConfigKey);
+    return stored ? parseFirebaseConfig(stored) : null;
+  } catch {
+    return null;
+  }
+}
 const sdkBase = 'https://www.gstatic.com/firebasejs/13.5.1';
 const topicIds = data.flatMap(([, topics], i) => topics.map((_, j) => i + '-' + j));
 let legacyState = {};
@@ -33,6 +72,14 @@ function setBusy(busy) {
 }
 
 async function initializeProgress() {
+  const firebaseConfig = loadFirebaseConfig();
+  $('firebaseSettings').open = !firebaseConfig;
+  $('clearFirebase').hidden = !firebaseConfig;
+  if (!firebaseConfig) {
+    storageNote('O progresso fica neste navegador até você configurar o Firebase.');
+    render();
+    return;
+  }
   setBusy(true);
   try {
     const [appSdk, sdk] = await Promise.all([
@@ -49,7 +96,8 @@ async function initializeProgress() {
     );
     storageNote('Progresso compartilhado na nuvem. Qualquer visitante pode ler e editar.');
   } catch {
-    storageNote('Nuvem indisponível. O progresso está salvo apenas neste navegador. Recarregue a página para tentar conectar.');
+    $('firebaseSettings').open = true;
+    storageNote('Nuvem indisponível. Confira a configuração do Firebase. As alterações feitas agora serão salvas neste navegador.');
   } finally {
     setBusy(false);
     render();
@@ -118,7 +166,7 @@ function save(i, j) {
   if (!cloud) {
     try {
       localStorage.setItem(key, JSON.stringify(state));
-      storageNote('Progresso salvo neste navegador. Recarregue para tentar conectar à nuvem.');
+      storageNote('Progresso salvo neste navegador. Configure o Firebase ou recarregue a página para reconectar.');
       return true;
     } catch {
       storageNote('Armazenamento indisponível. Exporte um backup antes de fechar.');
@@ -148,7 +196,41 @@ if (cloud) {
 } else {
   save();
 }
-if(selected)openTopic(...selected);else render()}catch(e){alert('Arquivo de backup inválido.')}finally{$('import').value=''}};$('migrate').onclick = migrateLocalProgress;
+if(selected)openTopic(...selected);else render()}catch(e){alert('Arquivo de backup inválido.')}finally{$('import').value=''}};$('firebaseForm').onsubmit = event => {
+  event.preventDefault();
+  if (pendingWrites) {
+    $('firebaseStatus').textContent = 'Aguarde o salvamento do progresso antes de trocar a configuração.';
+    return;
+  }
+  let config;
+  try {
+    config = parseFirebaseConfig($('firebaseInput').value);
+  } catch (error) {
+    $('firebaseStatus').textContent = error.message;
+    return;
+  }
+  try {
+    localStorage.setItem(firebaseConfigKey, JSON.stringify(config));
+  } catch {
+    $('firebaseStatus').textContent = 'O navegador bloqueou o armazenamento da configuração.';
+    return;
+  }
+  location.reload();
+};
+$('clearFirebase').onclick = () => {
+  if (pendingWrites) {
+    $('firebaseStatus').textContent = 'Aguarde o salvamento do progresso antes de remover a configuração.';
+    return;
+  }
+  try {
+    localStorage.removeItem(firebaseConfigKey);
+  } catch {
+    $('firebaseStatus').textContent = 'O navegador bloqueou a remoção da configuração.';
+    return;
+  }
+  location.reload();
+};
+$('migrate').onclick = migrateLocalProgress;
 window.addEventListener('beforeunload', event => {
   if (!pendingWrites && !failedWrites.size) return;
   event.preventDefault();
